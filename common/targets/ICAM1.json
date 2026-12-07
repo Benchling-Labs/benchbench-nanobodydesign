@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "ICAM1",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "QTSVSPSKVILPRGGSVLVTCSTSCDQPKLLGIETPLPKKELLLPGNNRKVYELSNVQEDSQPMCYSNCPDGQSTAKTFLTVYWTPERVELAPLPSWQPVGKNLTLRCQVEGGAPRANLTVVLLRGEKELKREPAVGEPAEVTTTVLVRRDHHGANFSCRTELDLRPQGLELFENTSAPYQLQTFVLPATPPQLVSPRVLEVDTQGTVVCSLDGLFPVSEAQVHLALGDQRLNPTVTYGNDSFSAKASVSVTAEDEGTQRLTCAVILGNQSQETLQTVTIYSFPAPNVILTKPEVSEGTEVTVKCEAHPRAKVTLNGVPAQPLGPRAQLLLKATPEDNGRSFSCSATLEVAGQLIHKNQTRELRVLYGPRLDERDCPGNWTWPENSQQTPMCQAWGNPLPELKCLKDGTFPLPIGESVTVTRDLEGTYLCRARSTQGEVTRKVTVNVLSPRYE"
+    }
+  },
+  "sequence": "QTSVSPSKVILPRGGSVLVTCSTSCDQPKLLGIETPLPKKELLLPGNNRKVYELSNVQEDSQPMCYSNCPDGQSTAKTFLTVYWTPERVELAPLPSWQPVGKNLTLRCQVEGGAPRANLTVVLLRGEKELKREPAVGEPAEVTTTVLVRRDHHGANFSCRTELDLRPQGLELFENTSAPYQLQTFVLPATPPQLVSPRVLEVDTQGTVVCSLDGLFPVSEAQVHLALGDQRLNPTVTYGNDSFSAKASVSVTAEDEGTQRLTCAVILGNQSQETLQTVTIYSFPAPNVILTKPEVSEGTEVTVKCEAHPRAKVTLNGVPAQPLGPRAQLLLKATPEDNGRSFSCSATLEVAGQLIHKNQTRELRVLYGPRLDERDCPGNWTWPENSQQTPMCQAWGNPLPELKCLKDGTFPLPIGESVTVTRDLEGTYLCRARSTQGEVTRKVTVNVLSPRYE",
+  "length_aa": 453,
+  "sequence_sha256": "7e583dc93049dcf00e7b0b2ad80c5f01cf618749c0cc8ef988635a861e3d5a9c",
+  "antigen": {
+    "uniprot": "P05362",
+    "reference_accession": "NP_000192.2",
+    "afdb_model": "P05362",
+    "source_range": "28-480",
+    "author_numbering": "NP_000192.2 numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "C-terminal DDDDK (5 aa, enterokinase)",
+    "protein_construction": "A DNA sequence encoding the human ICAM1 (NP_000192.2) extracellular domain (Met 1-Glu 480) with five amino acids (DDDDK) at the C-terminus was expressed and purified.",
+    "molecule_mass": "The recombinant human ICAM1 consists of 459 amino acids and has a predicted molecular mass of 50.2 kDa. As a result of glycosylation, it migrates with an apparent molecular mass of 71.3 kDa in SDS-PAGE under reducing conditions. The molecular weight of this protein is around 61.1 kDa verified by SEC-MALS (Routinely tested)."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/ICAM1.cif",
+    "afdb_entry": "AF-P05362-F1",
+    "afdb_version": 6,
+    "crop_sha256": "65ed5324597fa49de0ca4ab2ccbf274fe6094bc52e08d7717def2ef3cd5f7f2b",
+    "mean_plddt": 93.19,
+    "fraction_plddt_below70": 0.0155,
+    "afdb_residue_span": "28-480",
+    "residues_modelled": 453,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/ICAM1.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10346-HCCH",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-icam-1-cd54-10346-hcch"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

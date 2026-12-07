@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "IL1B",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "APVRSLNCTLRDSQQKSLVMSGPYELKALHLQGQDMEQQVVFSMSFVQGEESNDKIPVALGLKEKNLYLSCVLKDDKPTLQLESVDPKNYPKKKMEKRFVFNKIEINNKLEFESAQFPNWYISTSQAENMPVFLGGTKGGQDITDFTMQFVSS"
+    }
+  },
+  "sequence": "APVRSLNCTLRDSQQKSLVMSGPYELKALHLQGQDMEQQVVFSMSFVQGEESNDKIPVALGLKEKNLYLSCVLKDDKPTLQLESVDPKNYPKKKMEKRFVFNKIEINNKLEFESAQFPNWYISTSQAENMPVFLGGTKGGQDITDFTMQFVSS",
+  "length_aa": 153,
+  "sequence_sha256": "8f79ab69ece5bea4106918e0828969947c9df9c0392e9c0be4a39d2c97a9af8d",
+  "antigen": {
+    "uniprot": "P01584",
+    "reference_accession": "NP_000567.1",
+    "afdb_model": "P01584",
+    "source_range": "117-269",
+    "author_numbering": "NP_000567.1 numbering",
+    "species": "Human",
+    "expression_host": "E. coli",
+    "tag": "N-terminal initiator Met (expression artifact)",
+    "protein_construction": "A DNA sequence encoding the mature form of human IL1β (NP_000567.1) (Ala 117-Ser 269) was expressed with a N-terminal Met.",
+    "molecule_mass": "The recombinant human IL1β consisting of 154 amino acids migrates with an apparent molecular mass of 17 kDa as estimated in SDS-PAGE under reducing conditions. The molecular weight of this protein is around 17.3 kDa verified by SEC-MALS (Routinely tested)."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/IL1B.cif",
+    "afdb_entry": "AF-P01584-F1",
+    "afdb_version": 6,
+    "crop_sha256": "3b6ba6c6a891ea7debc03f7639b00e1fec3e62447d97f42e95507c534220c5e3",
+    "mean_plddt": 94.22,
+    "fraction_plddt_below70": 0.0261,
+    "afdb_residue_span": "117-269",
+    "residues_modelled": 153,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/IL1B.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10139-HNAE",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-il-1-beta-il1b-10139-hnae"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

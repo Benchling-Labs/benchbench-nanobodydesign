@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "IL18",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "YFGKLESKLSVIRNLNDQVLFIDQGNRPLFEDMTDSDCRDNAPRTIFIISMYKDSQPRGMAVTISVKCEKISTLSCENKIISFKEMNPPDNIKDTKSDIIFFQRSVPGHDNKMQFESSSYEGYFLACEKERDLFKLILKKEDELGDRSIMFTVQNED"
+    }
+  },
+  "sequence": "YFGKLESKLSVIRNLNDQVLFIDQGNRPLFEDMTDSDCRDNAPRTIFIISMYKDSQPRGMAVTISVKCEKISTLSCENKIISFKEMNPPDNIKDTKSDIIFFQRSVPGHDNKMQFESSSYEGYFLACEKERDLFKLILKKEDELGDRSIMFTVQNED",
+  "length_aa": 157,
+  "sequence_sha256": "7ab6b3ace6f1268c8046d72bf57947994504a05361f54c6543748906ca0d81ac",
+  "antigen": {
+    "uniprot": "Q14116",
+    "reference_accession": "NP_001553.1",
+    "afdb_model": "Q14116",
+    "source_range": "37-193",
+    "author_numbering": "NP_001553.1 numbering",
+    "species": "Human",
+    "expression_host": "E. coli",
+    "tag": "None (Tag Free; caspase-1 mature form)",
+    "protein_construction": "A DNA sequence encoding the human IL18 (NP_001553.1) (Tyr37-Asp193) was expressed.",
+    "molecule_mass": "The recombinant human IL18 consists 157 amino acids and predicts a molecular mass of 18.2 kDa. The molecular weight of this protein is around 17.6 kDa verified by SEC-MALS (Routinely tested)."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/IL18.cif",
+    "afdb_entry": "AF-Q14116-F1",
+    "afdb_version": 6,
+    "crop_sha256": "6a14b1d3c7cb688e5c529e7e4ac9dcd25d4603f48f86876637ae00200033a85d",
+    "mean_plddt": 94.02,
+    "fraction_plddt_below70": 0.0064,
+    "afdb_residue_span": "37-193",
+    "residues_modelled": 157,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/IL18.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10119-HNCE",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-il18-il-18-10119-hnce"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

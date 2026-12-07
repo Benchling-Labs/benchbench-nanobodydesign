@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "LAG3",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "LQPGAEVPVVWAQEGAPAQLPCSPTIPLQDLSLLRRAGVTWQHQPDSGPPAAAPGHPLAPGPHPAAPSSWGPRPRRYTVLSVGPGGLRSGRLPLQPRVQLDERGRQRGDFSLWLRPARRADAGEYRAAVHLRDRALSCRLRLRLGQASMTASPPGSLRASDWVILNCSFSRPDRPASVHWFRNRGQGRVPVRESPHHHLAESFLFLPQVSPMDSGPWGCILTYRDGFNVSIMYNLTVLGLEPPTPLTVYAGAGSRVGLPCRLPAGVGTRSFLTAKWTPPGGGPDLLVTGDNGDFTLRLEDVSQAQAGTYTCHIHLQEQQLNATVTLAIITVTPKSFGSPGSLGKLLCEVTPVSGQERFVWSSLDTPSQRSFSGPWLEAQEAQLLSQPWQCQLYQGERLLGAAVYFTELSSPGAQRSGR"
+    }
+  },
+  "sequence": "LQPGAEVPVVWAQEGAPAQLPCSPTIPLQDLSLLRRAGVTWQHQPDSGPPAAAPGHPLAPGPHPAAPSSWGPRPRRYTVLSVGPGGLRSGRLPLQPRVQLDERGRQRGDFSLWLRPARRADAGEYRAAVHLRDRALSCRLRLRLGQASMTASPPGSLRASDWVILNCSFSRPDRPASVHWFRNRGQGRVPVRESPHHHLAESFLFLPQVSPMDSGPWGCILTYRDGFNVSIMYNLTVLGLEPPTPLTVYAGAGSRVGLPCRLPAGVGTRSFLTAKWTPPGGGPDLLVTGDNGDFTLRLEDVSQAQAGTYTCHIHLQEQQLNATVTLAIITVTPKSFGSPGSLGKLLCEVTPVSGQERFVWSSLDTPSQRSFSGPWLEAQEAQLLSQPWQCQLYQGERLLGAAVYFTELSSPGAQRSGR",
+  "length_aa": 418,
+  "sequence_sha256": "83b712a732f462a249ea4cb5576ce8d53c1255e178db85b63ae3de2711928d5b",
+  "antigen": {
+    "uniprot": "P18627",
+    "reference_accession": "NP_002277.4",
+    "afdb_model": "P18627",
+    "source_range": "23-440",
+    "author_numbering": "NP_002277.4 numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "None (untagged ECD; signal peptide Met1-Pro22 cleaved)",
+    "protein_construction": "A DNA sequence encoding the human LAG3 (NP_002277.4) (Met1-Arg440) was expressed.",
+    "molecule_mass": "The recombinant human LAG3 consists of 418 amino acids and predicts a molecular mass of 45.3 kDa. As a result of glycosylation, it migrates as an approximately 56.1 KDa band in SDS-PAGE under reducing conditions."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/LAG3.cif",
+    "afdb_entry": "AF-P18627-F1",
+    "afdb_version": 6,
+    "crop_sha256": "3db4e2a0a3beaea1b99a5ccdebc5c39f327120499943a92718fac174fadfe402",
+    "mean_plddt": 84.0,
+    "fraction_plddt_below70": 0.1579,
+    "afdb_residue_span": "23-440",
+    "residues_modelled": 418,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/LAG3.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "16498-HNAH",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-lag3-cd223-16498-hnah"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

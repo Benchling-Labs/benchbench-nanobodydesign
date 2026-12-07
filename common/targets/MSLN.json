@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "target_id": "MSLN",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "EVEKTACPSGKKAREIDESLIFYKKWELEACVDAALLATQMDRVNAIPFTYEQLDVLKHKLDELYPQGYPESVIQHLGYLFLKMSPEDIRKWNVTSLETLKALLEVNKGHEMSPQVATLIDRFVKGRGQLDKDTLDTLTAFYPGYLCSLSPEELSSVPPSSIWAVRPQDLDTCDPRQLDVLYPKARLAFQNMNGSEYFVKIQSFLGGAPTEDLKALSQQNVSMDLATFMKLRTDAVLPLTVAEVQKLLGPHVEGLKAEERHRPVRDWILRQRQDDLDTLGLGLQG"
+    }
+  },
+  "sequence": "EVEKTACPSGKKAREIDESLIFYKKWELEACVDAALLATQMDRVNAIPFTYEQLDVLKHKLDELYPQGYPESVIQHLGYLFLKMSPEDIRKWNVTSLETLKALLEVNKGHEMSPQVATLIDRFVKGRGQLDKDTLDTLTAFYPGYLCSLSPEELSSVPPSSIWAVRPQDLDTCDPRQLDVLYPKARLAFQNMNGSEYFVKIQSFLGGAPTEDLKALSQQNVSMDLATFMKLRTDAVLPLTVAEVQKLLGPHVEGLKAEERHRPVRDWILRQRQDDLDTLGLGLQG",
+  "length_aa": 285,
+  "sequence_sha256": "671d979d96be8af13de5c32480300402441c7b0b3920c6177cb9192cfb1b23a1",
+  "antigen": {
+    "uniprot": "Q13421",
+    "reference_accession": "NP_005814.2",
+    "afdb_model": "Q13421",
+    "source_range": "296-580",
+    "author_numbering": "NP_005814.2 numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "N-terminal GP (Gly-Pro, 2 aa cloning scar)",
+    "protein_construction": "A DNA sequence encoding the human MSLN (NP_005814.2) (Glu296-Gly580) was expressed with two additional amino acids (Gly & Pro) at the N-terminus.",
+    "molecule_mass": "The recombinant human MSLN consists 287 amino acids and predicts a molecular mass of 32.4 kDa. The apparent molecular mass of the protein is higher than the theoretical value in SDS-PAGE under reducing conditions due to glycosylation."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "source": "de_novo_msa_refold",
+    "method": "AlphaFold2 (MSA, unpaired) monomer re-fold of the 285-aa construct sequence",
+    "local_path": "structures/MSLN.cif",
+    "cofold_template": "structures/MSLN_cofold_template.cif",
+    "mean_plddt": 91.65,
+    "fraction_plddt_below70": 0.014,
+    "residues_modelled": 285,
+    "residue_numbering": "chain A; label_asym_id=A + auth_asym_id=A; label_seq 1..285; auth_seq 296..580; _entity_poly_seq; gapless",
+    "sequence_identity": 1.0,
+    "replaces": {
+      "prior_mean_plddt": 87.56,
+      "reason": "AFDB crop had a 19.8A physical splice gap at auth 410->419 (8 model-insertion residues excised; AFDB 630aa vs canonical 622aa). De novo MSA re-fold of the construct sequence is gapless + continuous."
+    },
+    "built_utc": "2026-11-12T23:02:00Z",
+    "crop_sha256": "f8869f315e49990720955121386909e3279deaaef41f62b505595c81fbbd2b00"
+  },
+  "msa": "msas/MSLN.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "13128-HNCH",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-msln-mesothelin-13128-hnch"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

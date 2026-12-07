@@ -1,0 +1,31 @@
+# Settings shared by every method. Edit this file; these values are not read from the environment.
+# Per-run values (phase, target, run id, worker count, budget) are flags of each method's 01_launch.py.
+
+s3:
+  bucket: null              # optional; when set, collected results are also uploaded to this bucket
+  prefix: benchbench-vhh    # key prefix inside the bucket
+  aws_secret: null          # Modal secret holding AWS credentials; required when bucket is set
+  aws_secret_environment: null   # Modal environment the secret is in; null: the one the apps run in
+
+local:
+  workdir: runs/work        # launcher logs, relative to the method folder; 01_launch.py --workdir overrides
+  outdir: runs/out          # run manifests, relative to the method folder; 01_launch.py --out-dir overrides
+
+# Modal volume names. Volumes are created on first use.
+volumes:
+  esmfold2_runs: benchbench-vhh-esmfold2-runs
+  esmfold2_weights: benchbench-vhh-esmfold2-weights
+  bindcraft2_runs: benchbench-vhh-bindcraft2-runs
+  bindcraft2_weights: benchbench-vhh-bindcraft2-weights
+  rfd4_runs: benchbench-vhh-rfd4-runs
+  rfd4_weights: benchbench-vhh-rfd4-weights
+  boltzgen_runs: benchbench-vhh-boltzgen-runs
+  boltzgen_weights: benchbench-vhh-boltzgen-weights
+  germinal_runs: benchbench-vhh-germinal-runs
+  germinal_weights: benchbench-vhh-germinal-weights
+  mber_runs: benchbench-vhh-mber-runs
+  mber_weights: benchbench-vhh-mber-weights
+  mber_jax_cache: benchbench-vhh-mber-jax-cache    # JAX's compiled functions, shared by all mber workers
+  of3_weights: benchbench-vhh-of3-weights          # OpenFold3 checkpoint (rfd4)
+  of3_inputs: benchbench-vhh-of3-inputs            # per-target MSAs and templates (rfd4)
+  of3_work: benchbench-vhh-of3-work                # OpenFold3 working files, one folder per run (rfd4)

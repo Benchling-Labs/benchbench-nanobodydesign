@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "NTRK1",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "APCPDACCPHGSSGLRCTRDGALDSLHHLPGAENLTELYIENQQHLQHLELRDLRGLGELRNLTIVKSGLRFVAPDAFHFTPRLSRLNLSFNALESLSWKTVQGLSLQELVLSGNPLHCSCALRWLQRWEEEGLGGVPEQKLQCHGQGPLAHMPNASCGVPTLKVQVPNASVDVGDDVLLRCQVEGRGLEQAGWILTELEQSATVMKSGGLPSLGLTLANVTSDLNRKNVTCWAENDVGRAEVSVQVNVSFPASVQLHTAVEMHHWCIPFSVDGQPAPSLRWLFNGSVLNETSFIFTEFLEPAANETVRHGCLRLNQPTHVNNGNYTLLAANPFGQASASIMAAFMDNPFEFNPEDPIPVSFSPVDTNSTSGDP"
+    }
+  },
+  "sequence": "APCPDACCPHGSSGLRCTRDGALDSLHHLPGAENLTELYIENQQHLQHLELRDLRGLGELRNLTIVKSGLRFVAPDAFHFTPRLSRLNLSFNALESLSWKTVQGLSLQELVLSGNPLHCSCALRWLQRWEEEGLGGVPEQKLQCHGQGPLAHMPNASCGVPTLKVQVPNASVDVGDDVLLRCQVEGRGLEQAGWILTELEQSATVMKSGGLPSLGLTLANVTSDLNRKNVTCWAENDVGRAEVSVQVNVSFPASVQLHTAVEMHHWCIPFSVDGQPAPSLRWLFNGSVLNETSFIFTEFLEPAANETVRHGCLRLNQPTHVNNGNYTLLAANPFGQASASIMAAFMDNPFEFNPEDPIPVSFSPVDTNSTSGDP",
+  "length_aa": 374,
+  "sequence_sha256": "5009beaef520f703b2604dad575f1451a07294aa5b6c16648768471fe58c3009",
+  "antigen": {
+    "uniprot": "P04629",
+    "reference_accession": "P04629-1",
+    "afdb_model": "P04629",
+    "source_range": "34-407",
+    "author_numbering": "P04629-1 (UniProt isoform 1) numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "None (untagged; extracellular domain Ala34-Pro407; signal peptide Met1-Gly32 cleaved)",
+    "protein_construction": "A DNA sequence encoding the human TrkA / NTRK1 (P04629-1) extracellular domain (Ala34-Pro407) was expressed in HEK293 cells, untagged (MedChemExpress HY-P7308; datasheet AA sequence == P04629-1 residues 34-407).",
+    "molecule_mass": "The recombinant human TrkA (HEK293) migrates at approximately 65-85 kDa by SDS-PAGE under reducing conditions (glycosylated). 374-residue antigen construct (Ala34-Pro407), untagged."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/NTRK1.cif",
+    "afdb_entry": "AF-P04629-F1",
+    "afdb_version": 6,
+    "crop_sha256": "7f79a753adf7f395923a2ab9712897446f3ae8bfe67a822adc425db108fe5d40",
+    "mean_plddt": 82.67,
+    "fraction_plddt_below70": 0.1471,
+    "afdb_residue_span": "34-407",
+    "residues_modelled": 374,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/NTRK1.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "MedChemExpress",
+    "catalog": "HY-P7308",
+    "url": "https://www.medchemexpress.com/recombinant-proteins/trka-protein-human-hek293.html"
+  },
+  "provenance": {
+    "source": "MedChemExpress datasheet / product page",
+    "built_utc": "2026-11-12T19:54:43Z"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "TGFA",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "VVSHFNDCPDSHTQFCFHGTCRFLVQEDKPACVCHSGYVGARCEHADLLA"
+    }
+  },
+  "sequence": "VVSHFNDCPDSHTQFCFHGTCRFLVQEDKPACVCHSGYVGARCEHADLLA",
+  "length_aa": 50,
+  "sequence_sha256": "39423feede0772e776b43437f02853b0b7b63c48befa55d4975a26af5b6c1856",
+  "antigen": {
+    "uniprot": "P01135",
+    "reference_accession": "P01135-1",
+    "afdb_model": "P01135",
+    "source_range": "40-89",
+    "author_numbering": "P01135-1 numbering",
+    "species": "Human",
+    "expression_host": "E. coli",
+    "tag": "None (untagged; mature TGF-alpha ectodomain)",
+    "protein_construction": "A DNA sequence encoding the human TGFa (P01135-1) (Val40-Ala89) was expressed and purified.",
+    "molecule_mass": "The recombinant human TGFa consists of 50 amino acids and has a predicted molecular mass of 5.6 kDa. The apparent molecular mass of it is approximately 13 kDa in SDS-PAGE under reducing conditions."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/TGFA.cif",
+    "afdb_entry": "AF-P01135-F1",
+    "afdb_version": 6,
+    "crop_sha256": "f8aa2f57c61650dc42adb71532499ba075e460011b9054f7dd0c78805356b83b",
+    "mean_plddt": 73.18,
+    "fraction_plddt_below70": 0.38,
+    "afdb_residue_span": "40-89",
+    "residues_modelled": 50,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/TGFA.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "11252-HNAE",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-tgfa-tgf-alpha-11252-hnae"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "DLL4",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "SGVFQLQLQEFINERGVLASGRPCEPGCRTFFRVCLKHFQAVVSPGPCTFGTVSTPVLGTNSFAVRDDSSGGGRNPLQLPFNFTWPGTFSLIIEAWHAPGDDLRPEALPPDALISKIAIQGSLAVGQNWLLDEQTSTLTRLRYSYRVICSDNYYGDNCSRLCKKRNDHFGHYVCQPDGNLSCLPGWTGEYCQQPICLSGCHEQNGYCSKPAECLCRPGWQGRLCNECIPHNGCRHGTCSTPWQCTCDEGWGGLFCDQDLNYCTHHSPCKNGATCSNSGQRSYTCTCRPGYTGVDCELELSECDSNPCRNGGSCKDQEDGYHCLCPPGYYGLHCEHSTLSCADSPCFNGGSCRERNQGANYACECPPNFTGSNCEKKVDRCTSNPCANGGQCLNRGPSRMCRCRPGFTGTYCELHVSDCARNPCAHGGTCHDLENGLMCTCPAGFSGRRCEVRTSIDACASSPCFNRATCYTDLSTDTFVCNCPYGFVGSRCEFPVGLP"
+    }
+  },
+  "sequence": "SGVFQLQLQEFINERGVLASGRPCEPGCRTFFRVCLKHFQAVVSPGPCTFGTVSTPVLGTNSFAVRDDSSGGGRNPLQLPFNFTWPGTFSLIIEAWHAPGDDLRPEALPPDALISKIAIQGSLAVGQNWLLDEQTSTLTRLRYSYRVICSDNYYGDNCSRLCKKRNDHFGHYVCQPDGNLSCLPGWTGEYCQQPICLSGCHEQNGYCSKPAECLCRPGWQGRLCNECIPHNGCRHGTCSTPWQCTCDEGWGGLFCDQDLNYCTHHSPCKNGATCSNSGQRSYTCTCRPGYTGVDCELELSECDSNPCRNGGSCKDQEDGYHCLCPPGYYGLHCEHSTLSCADSPCFNGGSCRERNQGANYACECPPNFTGSNCEKKVDRCTSNPCANGGQCLNRGPSRMCRCRPGFTGTYCELHVSDCARNPCAHGGTCHDLENGLMCTCPAGFSGRRCEVRTSIDACASSPCFNRATCYTDLSTDTFVCNCPYGFVGSRCEFPVGLP",
+  "length_aa": 498,
+  "sequence_sha256": "6059681e61f93305dab49ffa8e76338009f285a8d7774a82eeb1e97289906fdd",
+  "antigen": {
+    "uniprot": "Q9NR61",
+    "reference_accession": "NP_061947.1",
+    "afdb_model": "Q9NR61",
+    "source_range": "27-524",
+    "author_numbering": "NP_061947.1 numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "C-terminal DDDDK (5 aa, enterokinase)",
+    "protein_construction": "A DNA sequence encoding the human DLL4 (NP_061947.1) (Met1-Pro524) was expressed with five amino acids (DDDDK) at the C-terminus.",
+    "molecule_mass": "The recombinant human DLL4 consists of 504 amino acids and predicts a molecular mass of 55 kDa. It migrates as an approximately 65.5 kDa band in SDS-PAGE under reducing conditions. The molecular weight of this protein is around 62.3 kDa verified by SEC-MALS (Routinely tested)."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/DLL4.cif",
+    "afdb_entry": "AF-Q9NR61-F1",
+    "afdb_version": 6,
+    "crop_sha256": "13c86856479d7a1cd68399e3fedec342525a9978cb45bb5e6222e609ee975b4d",
+    "mean_plddt": 86.41,
+    "fraction_plddt_below70": 0.0924,
+    "afdb_residue_span": "27-524",
+    "residues_modelled": 498,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/DLL4.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10171-HCCH",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-dll4-10171-hcch"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

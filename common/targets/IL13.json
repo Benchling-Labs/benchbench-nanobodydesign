@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "IL13",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "GPVPPSTALRELIEELVNITQNQKAPLCNGSMVWSINLTAGMYCAALESLINVSGCSAIEKTQRMLSGFCPHKVSAGQFSSLHVRDTKIEVAQFVKDLLLHLKKLFREGRFN"
+    }
+  },
+  "sequence": "GPVPPSTALRELIEELVNITQNQKAPLCNGSMVWSINLTAGMYCAALESLINVSGCSAIEKTQRMLSGFCPHKVSAGQFSSLHVRDTKIEVAQFVKDLLLHLKKLFREGRFN",
+  "length_aa": 112,
+  "sequence_sha256": "9ef9c58f0357f71a09b3718061f39a84ca3e0be30929fcbedce2af801baeb5af",
+  "antigen": {
+    "uniprot": "P35225",
+    "reference_accession": "AAK53823.1",
+    "afdb_model": "P35225",
+    "source_range": "21-132",
+    "author_numbering": "AAK53823.1 numbering",
+    "species": "Human",
+    "expression_host": "CHO Stable Cells",
+    "tag": "None (untagged; signal peptide 1-20 cleaved)",
+    "protein_construction": "A DNA sequence encoding the human IL13 (AAK53823.1) (Met 1-Asn 132) was expressed and purified.",
+    "molecule_mass": "The recombinant human IL13 consists of 112 amino acids and migrates as an approximately 12.35 kDa band in SDS-PAGE under reducing conditions as predicted."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/IL13.cif",
+    "afdb_entry": "AF-P35225-F1",
+    "afdb_version": 6,
+    "crop_sha256": "067290c6387b540ee8874b3ecc8df348ac4a3e6225e1a5e6e32e2b6a3c8424fa",
+    "mean_plddt": 91.14,
+    "fraction_plddt_below70": 0.0089,
+    "afdb_residue_span": "35-146",
+    "residues_modelled": 112,
+    "sequence_identity_to_crop": 0.9911,
+    "coverage_of_crop": 1.0,
+    "notes": "1 residue mismatch(es) vs antigen crop (clone polymorphism / isoform / disordered-region misalignment)"
+  },
+  "msa": "msas/IL13.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10369-HNAC",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-il-13-10369-hnac"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

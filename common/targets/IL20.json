@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "IL20",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "LKTLNLGSCVIATNLQEIRNGFSEIRGSVQAKDGNIDIRILRRTESLQDTKPANRCCLLRHLLRLYLDRVFKNYQTPDHYTLRKISSLANSFLTIKKDLRLCHAHMTCHCGEEAMKKYSQILSHFEKLEPQAAVVKALGELDILLQWMEETE"
+    }
+  },
+  "sequence": "LKTLNLGSCVIATNLQEIRNGFSEIRGSVQAKDGNIDIRILRRTESLQDTKPANRCCLLRHLLRLYLDRVFKNYQTPDHYTLRKISSLANSFLTIKKDLRLCHAHMTCHCGEEAMKKYSQILSHFEKLEPQAAVVKALGELDILLQWMEETE",
+  "length_aa": 152,
+  "sequence_sha256": "678957509d74368b774d99fa5b0be9379a1c2eeeb2a1782f73debd1c11ce8a7d",
+  "antigen": {
+    "uniprot": "Q9NYY1",
+    "reference_accession": "Q9NYY1",
+    "afdb_model": "Q9NYY1",
+    "source_range": "25-176",
+    "author_numbering": "Q9NYY1 numbering",
+    "species": "Human",
+    "expression_host": "E. coli",
+    "tag": "N-terminal initiator Met (expression artifact)",
+    "protein_construction": "A DNA sequence encoding the mature form of human IL20 (Q9NYY1) (Leu25-Glu176) was expressed, with a N-terminal Met.",
+    "molecule_mass": "The recombinant human IL20 consists of 153 amino acids and predicts a molecular mass of 17.7 KDa. It migrates as an approximately 18 KDa band in SDS-PAGE under reducing conditions."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/IL20.cif",
+    "afdb_entry": "AF-Q9NYY1-F1",
+    "afdb_version": 6,
+    "crop_sha256": "8d1a4f457d16c903b7f821b0145eaa216297dc0718a42ed6ba73f2595480a598",
+    "mean_plddt": 97.49,
+    "fraction_plddt_below70": 0.0,
+    "afdb_residue_span": "25-176",
+    "residues_modelled": 152,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/IL20.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "13060-HNAE",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-il-20-13060-hnae"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

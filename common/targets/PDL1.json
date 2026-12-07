@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "PDL1",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "FTVTVPKDLYVVEYGSNMTIECKFPVEKQLDLAALIVYWEMEDKNIIQFVHGEEDLKVQHSSYRQRARLLKDQLSLGNAALQITDVKLQDAGVYRCMISYGGADYKRITVKVNAPYNKINQRILVVDPVTSEHELTCQAEGYPKAEVIWTSSDHQVLSGKTTTTNSKREEKLFNVTSTLRINTTTNEIFYCTFRRLDPEENHTAELVIPELPLAHPPNER"
+    }
+  },
+  "sequence": "FTVTVPKDLYVVEYGSNMTIECKFPVEKQLDLAALIVYWEMEDKNIIQFVHGEEDLKVQHSSYRQRARLLKDQLSLGNAALQITDVKLQDAGVYRCMISYGGADYKRITVKVNAPYNKINQRILVVDPVTSEHELTCQAEGYPKAEVIWTSSDHQVLSGKTTTTNSKREEKLFNVTSTLRINTTTNEIFYCTFRRLDPEENHTAELVIPELPLAHPPNER",
+  "length_aa": 220,
+  "sequence_sha256": "b82ae0b447d54d331f0d78f47fcd2b88207d2417367b9de9d22dfcf911c88d73",
+  "antigen": {
+    "uniprot": "Q9NZQ7",
+    "reference_accession": "NP_054862.1",
+    "afdb_model": "Q9NZQ7",
+    "source_range": "19-238",
+    "author_numbering": "NP_054862.1 numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "None (untagged ECD; signal peptide Met1-Ala18 cleaved)",
+    "protein_construction": "A DNA sequence encoding the human CD274 (NP_054862.1) (Met1-Arg238) was expressed.",
+    "molecule_mass": "The recombinant human CD274 consists of 220 amino acids and predicts a molecular mass of 25.2 kDa. As a result of glycosylation, the human CD274 migrates as an approximately 36 kDa protein in SDS-PAGE under reducing conditions. The molecular weight of this protein is around 29.8 kDa verified by SEC-MALS (Routinely tested)."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/PDL1.cif",
+    "afdb_entry": "AF-Q9NZQ7-F1",
+    "afdb_version": 6,
+    "crop_sha256": "01d57d46c49cc2f8dafad5a9f734eff5aa2c9b32c9b8413093893fc821d45fbd",
+    "mean_plddt": 94.22,
+    "fraction_plddt_below70": 0.0364,
+    "afdb_residue_span": "19-238",
+    "residues_modelled": 220,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/PDL1.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10084-HNAH",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-pd-l1-b7-h1-10084-hnah"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

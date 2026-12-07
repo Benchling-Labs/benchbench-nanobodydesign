@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "IL6",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "VPPGEDSKDVAAPHRQPLTSSERIDKQIRYILDGISALRKETCNKSNMCESSKEALAENNLNLPKMAEKDGCFQSGFNEETCLVKIITGLLEFEVYLEYLQNRFESSEEQARAVQMSTKVLIQFLQKKAKNLDAITTPDPTTNASLLTKLQAQNQWLQDMTTHLILRSFKEFLQSSLRALRQM"
+    }
+  },
+  "sequence": "VPPGEDSKDVAAPHRQPLTSSERIDKQIRYILDGISALRKETCNKSNMCESSKEALAENNLNLPKMAEKDGCFQSGFNEETCLVKIITGLLEFEVYLEYLQNRFESSEEQARAVQMSTKVLIQFLQKKAKNLDAITTPDPTTNASLLTKLQAQNQWLQDMTTHLILRSFKEFLQSSLRALRQM",
+  "length_aa": 183,
+  "sequence_sha256": "49017e62426d5cda55e4902d3e43bb63e3ff781530c280643c840dfacce10b59",
+  "antigen": {
+    "uniprot": "P05231",
+    "reference_accession": "NP_000591.1",
+    "afdb_model": "P05231",
+    "source_range": "30-212",
+    "author_numbering": "NP_000591.1 numbering",
+    "species": "Human",
+    "expression_host": "E. coli",
+    "tag": "N-terminal initiator Met (expression artifact)",
+    "protein_construction": "A DNA sequence encoding the mature form of human IL6 (NP_000591.1) (Val30-Met212) was expressed with an initial Met at the N-terminus.",
+    "molecule_mass": "The recombinant human IL6 consists of 184 amino acids and predicts a molecular mass of 20.95 kDa. It migrates as an approximately 19.7 kDa band in SDS-PAGE under reducing conditions."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/IL6.cif",
+    "afdb_entry": "AF-P05231-F1",
+    "afdb_version": 6,
+    "crop_sha256": "90bec4118e69f0124474fba066d6b14f85f660bae933f60d82abd31465e07d97",
+    "mean_plddt": 89.72,
+    "fraction_plddt_below70": 0.0929,
+    "afdb_residue_span": "30-212",
+    "residues_modelled": 183,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/IL6.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10395-HNAE",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-il-6-10395-hnae"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

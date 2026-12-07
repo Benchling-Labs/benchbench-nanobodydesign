@@ -1,0 +1,15 @@
+.venv*/
+__pycache__/
+*.pyc
+*.log
+
+# written by the launchers and the README commands
+**/runs/
+**/results/
+**/panels/
+
+# upstream clones made by each method's setup.sh
+bindcraft2/BindCraft2/
+*.partial/
+germinal/germinal-upstream/
+rfd4/RFD4-Proteina/

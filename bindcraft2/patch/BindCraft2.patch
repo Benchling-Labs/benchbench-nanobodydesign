@@ -1,0 +1,206 @@
+diff --git a/bindcraft/__init__.py b/bindcraft/__init__.py
+index 5367bb6..8fe9e80 100644
+--- a/bindcraft/__init__.py
++++ b/bindcraft/__init__.py
+@@ -17,6 +17,10 @@ if os.path.exists('/usr/lib/wsl/lib/libcuda.so.1'):
+ OPERATOR_COMPILATION_CACHE = os.environ.get('JAX_COMPILATION_CACHE_DIR')
+ os.environ.setdefault('JAX_COMPILATION_CACHE_DIR', os.path.join(os.environ.get('TMPDIR') or '/tmp', 'bindcraft_xla_cache'))
+ os.environ.setdefault('JAX_PERSISTENT_CACHE_ENABLE_XLA_CACHES', 'none')
++_bc2_worker_id = os.environ.get('BINDCRAFT_WORKER_ID')
++if _bc2_worker_id is not None and os.environ.get('JAX_COMPILATION_CACHE_DIR'):
++    os.environ['JAX_COMPILATION_CACHE_DIR'] = os.path.join(
++        os.environ['JAX_COMPILATION_CACHE_DIR'], f'worker{_bc2_worker_id}')
+ if 'triton_gemm' not in os.environ.get('XLA_FLAGS', ''):
+     append_xla_flags('--xla_gpu_enable_triton_gemm=false')
+ if os.environ.get('BC2_XLA_EXTRA', '').strip():
+diff --git a/bindcraft/campaign.py b/bindcraft/campaign.py
+index ad6ad59..c9f8281 100644
+--- a/bindcraft/campaign.py
++++ b/bindcraft/campaign.py
+@@ -197,7 +197,8 @@ def run_campaign_arm(settings: dict, project_folder: str, alphafold_model, valid
+         metrics = scored_trajectory_metrics(design_settings, protein_states, predictions) if failed_stage is None else {}
+         if settings.get('save_design_trajectory') and predictions:
+             write_trajectory_design(design_settings, protein_states, predictions, trajectory_directory, receptor_chains)
+-        append_campaign_metrics(trajectories_csv, target_ordered_row({'design': name, 'trajectory': trajectory_number, 'length': drawn['binder_length'], 'hash': identity, 'terminated': failed_stage or '', 'autotuned': autotuned, **drawn_weight_stamp(drawn), **metrics, 'Timing': timing_stamp(worker=os.environ.get('BINDCRAFT_WORKER_ID', '0'), start=design_started, design=time.time() - design_started, compiled=int(compiled_fresh)), **(metadata or {})}, target_order))
++        _framework_stamp = {'framework': drawn['framework']} if 'framework' in drawn else {}
++        append_campaign_metrics(trajectories_csv, target_ordered_row({'design': name, 'trajectory': trajectory_number, 'length': drawn['binder_length'], 'hash': identity, 'terminated': failed_stage or '', 'autotuned': autotuned, **_framework_stamp, **drawn_weight_stamp(drawn), **metrics, 'Timing': timing_stamp(worker=os.environ.get('BINDCRAFT_WORKER_ID', '0'), start=design_started, design=time.time() - design_started, compiled=int(compiled_fresh)), **(metadata or {})}, target_order))
+         campaign_progress.record_trajectory_outcome(failed_stage)
+         accepted_from_trajectory = 0
+         if failed_stage is None and mpnn_model is not None:
+diff --git a/bindcraft/campaign_output.py b/bindcraft/campaign_output.py
+index 1fcfc8c..ec8a30d 100644
+--- a/bindcraft/campaign_output.py
++++ b/bindcraft/campaign_output.py
+@@ -26,6 +26,8 @@ if TYPE_CHECKING:
+ from bindcraft.campaign_log import ALWAYS_SUPPRESSED_METRICS, VERSION, campaign_metadata_written, length_choices, sampled_binder_lengths
+ from bindcraft.protein import ResidueFlags, is_binder_chain, read_structure_metadata, recorded_number, stamp_keyword, written_chains
+ 
++csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
++
+ DEFAULT_PROJECT_FOLDER = 'Binders'
+ CAMPAIGN_METADATA_NAME = 'campaign_metadata'
+ TRAJECTORY_STAGE, REFOLD_STAGE, RANK_STAGE = '1_Trajectories', '2_Refolded', '3_Ranked'
+diff --git a/bindcraft/cli.py b/bindcraft/cli.py
+index 566cd0d..2f8ee12 100644
+--- a/bindcraft/cli.py
++++ b/bindcraft/cli.py
+@@ -180,7 +180,16 @@ def operator_compile_cache_root() -> str | None:
+ 
+ def use_campaign_compile_cache(settings_path: str, assignments: list[str]=()) -> str | None:
+     if OPERATOR_COMPILATION_CACHE:
+-        return OPERATOR_COMPILATION_CACHE
++        _bc2_worker = os.environ.get('BINDCRAFT_WORKER_ID')
++        if _bc2_worker is None:
++            return OPERATOR_COMPILATION_CACHE
++        cc = os.path.join(OPERATOR_COMPILATION_CACHE, f'worker{_bc2_worker}')
++        try:
++            os.makedirs(cc, exist_ok=True)
++        except OSError:
++            return OPERATOR_COMPILATION_CACHE
++        os.environ['JAX_COMPILATION_CACHE_DIR'] = cc
++        return cc
+     card = design_card_name()
+     if card is None:
+         return None
+@@ -188,6 +197,9 @@ def use_campaign_compile_cache(settings_path: str, assignments: list[str]=()) ->
+         if root is None:
+             continue
+         compile_cache = os.path.join(root, re.sub(r'[^A-Za-z0-9]+', '_', card).strip('_'))
++        _bc2_worker = os.environ.get('BINDCRAFT_WORKER_ID')
++        if _bc2_worker is not None:
++            compile_cache = os.path.join(compile_cache, f'worker{_bc2_worker}')
+         try:
+             os.makedirs(compile_cache, exist_ok=True)
+         except OSError:
+diff --git a/bindcraft/filters.py b/bindcraft/filters.py
+index a74eedb..e4e3b43 100644
+--- a/bindcraft/filters.py
++++ b/bindcraft/filters.py
+@@ -462,12 +462,15 @@ def scaffold_framework_correspondence(protein_states: ProteinStates, prediction_
+     scaffold_protein = Protein.from_structure(scaffold, chains=scaffold_chain)[scaffold_chain]
+     residue_numbers = np.asarray(scaffold_protein.residue_index)
+     scaffold_framework = np.ones(len(scaffold_protein), dtype=bool)
+-    for start, end, _, _ in parse_scaffold_edits(scaffold_edits, scaffold_chain, jax.random.PRNGKey(0)):
+-        scaffold_framework &= (residue_numbers < start) | (residue_numbers > end)
++    for start, end, _, edit_flags in parse_scaffold_edits(scaffold_edits, scaffold_chain, jax.random.PRNGKey(0)):
++        if edit_flags & ResidueFlags.DESIGN:
++            scaffold_framework &= (residue_numbers < start) | (residue_numbers > end)
+     return (design_framework, scaffold_protein, scaffold_framework) if design_framework.sum() == scaffold_framework.sum() else None
+ 
+ @filter_metric('Scaffold_Sequence_Retained_Fraction')
+ def scaffold_sequence_retained_metric(protein_states: ProteinStates, predictions: StructurePredictions, prediction_state: str='complex', binder: str='binder', scaffold: str='', scaffold_edits: str='', scaffold_chain: str='') -> float | None:
++    if scaffold == '__framework_pool__':
++        return 1.0
+     prediction_state = resolve_prediction_state(predictions, prediction_state)
+     held_framework_residues = []
+     for binder_chain, chain in scaffold_framework_chains(protein_states[prediction_state], binder, scaffold, scaffold_chain):
+@@ -480,6 +483,8 @@ def scaffold_sequence_retained_metric(protein_states: ProteinStates, predictions
+ 
+ @filter_metric('Scaffold_Framework_RMSD')
+ def scaffold_framework_rmsd_metric(protein_states: ProteinStates, predictions: StructurePredictions, prediction_state: str='complex', binder: str='binder', scaffold: str='', scaffold_edits: str='', scaffold_chain: str='') -> float | None:
++    if scaffold == '__framework_pool__':
++        return 0.0
+     prediction_state = resolve_prediction_state(predictions, prediction_state)
+     framework_deviations, framework_valid = [], []
+     for binder_chain, chain in scaffold_framework_chains(protein_states[prediction_state], binder, scaffold, scaffold_chain):
+diff --git a/bindcraft/framework_pool.py b/bindcraft/framework_pool.py
+new file mode 100644
+index 0000000..669f94e
+--- /dev/null
++++ b/bindcraft/framework_pool.py
+@@ -0,0 +1,18 @@
++"""Draw one framework per trajectory from the campaign's `framework_pool` setting.
++
++Each pool record: {"name": str, "scaffold": <cif path>, "edits": <mutate_positions str>, "binder_length": int}.
++"""
++import jax
++
++_DRAW_SALT = 0x5F1D
++
++
++def framework_pool(settings: dict) -> list | None:
++    return settings.get('framework_pool') or None
++
++
++def sampled_framework(settings: dict, key) -> dict | None:
++    pool = framework_pool(settings)
++    if not pool:
++        return None
++    return pool[int(jax.random.randint(jax.random.fold_in(key, _DRAW_SALT), (), 0, len(pool)))]
+diff --git a/bindcraft/protein_preparation.py b/bindcraft/protein_preparation.py
+index bd8605e..861312f 100644
+--- a/bindcraft/protein_preparation.py
++++ b/bindcraft/protein_preparation.py
+@@ -8,6 +8,7 @@ from jax import Array
+ from bindcraft.protein import AMINO_ACIDS, Protein, ProteinStates, ResidueFlags, has_residue_flag, parse_residue_length_choices, selected_chain_names, structure_chain_labels, structure_chain_names, structure_source_description, superposed_on_reference_target, target_chain_name, target_fit_quality
+ from bindcraft.af2 import campaign_length_bucket, padded_prediction_length
+ from bindcraft.design_identity import target_conformation_fingerprint
++from bindcraft.framework_pool import framework_pool, sampled_framework
+ from bindcraft.loss import DesignLoss, build_design_losses, induced_fit_binder_alone_losses, induced_fit_hinge_names, sampled_loss_weights
+ from bindcraft.sequence_optimization import OMITTED_AMINO_ACID_LOGIT
+ from bindcraft.settings import BinderDesignSettings, build_design_settings, resolve_validation_crop_flank, DEFAULT_IDR_CROP_LENGTHS, is_fasta
+@@ -132,11 +133,14 @@ def prepare_binder_chains(design_settings: BinderDesignSettings, key: Array) ->
+     length_random_key, binder_random_key = jax.random.split(key)
+     binder_lengths = design_settings.binder.lengths
+     binder_length = sampled_binder_length(binder_lengths, length_random_key)
+-    if design_settings.binder.scaffold:
+-        scaffold_chains = structure_chain_names(design_settings.binder.scaffold)
+-        scaffold = Protein.from_structure(design_settings.binder.scaffold, chains=','.join(scaffold_chains))
++    _framework = sampled_framework(design_settings.settings, key)
++    _scaffold = _framework['scaffold'] if _framework else design_settings.binder.scaffold
++    _scaffold_edits = _framework['edits'] if _framework else design_settings.binder.scaffold_edits
++    if _scaffold:
++        scaffold_chains = structure_chain_names(_scaffold)
++        scaffold = Protein.from_structure(_scaffold, chains=','.join(scaffold_chains))
+         seeded_scaffold_chains = [scaffold_chains[index % len(scaffold_chains)] for index in range(len(design_settings.binder_chains))]
+-        binder = {chain_name: scaffold[scaffold_chain].with_scaffold(scaffold_chain, design_settings.binder.scaffold_edits, binder_random_key) for chain_name, scaffold_chain in zip(design_settings.binder_chains, seeded_scaffold_chains)}
++        binder = {chain_name: scaffold[scaffold_chain].with_scaffold(scaffold_chain, _scaffold_edits, binder_random_key) for chain_name, scaffold_chain in zip(design_settings.binder_chains, seeded_scaffold_chains)}
+     else:
+         if binder_length < 1:
+             raise ValueError('Binder length must be positive')
+@@ -158,7 +162,10 @@ def design_residue_count(settings: dict) -> int:
+     bucket_size = campaign_length_bucket(settings)
+     #longest_crop: for disordered targets only
+     targets = prepare_targets(design_settings, longest_crop=True)
+-    if design_settings.binder.scaffold:
++    _pool = framework_pool(settings)
++    if _pool:
++        binder_length = max(padded_prediction_length(int(entry['binder_length']), bucket_size) for entry in _pool)
++    elif design_settings.binder.scaffold:
+         longest_edits = re.sub(r'\(([^)]+)\)', lambda match: f'({max(parse_residue_length_choices(match.group(1)))})', design_settings.binder.scaffold_edits)
+         design_settings = replace(design_settings, binder=replace(design_settings.binder, scaffold_edits=longest_edits))
+         binder_length = sum(padded_prediction_length(len(protein), bucket_size) for protein in prepare_binder_chains(design_settings, jax.random.PRNGKey(design_settings.seed)).values())
+@@ -171,7 +178,10 @@ def sampled_trajectory_values(design_settings: BinderDesignSettings, key: Array)
+     trajectory_seed = int(jax.random.randint(conformation_random_key, (), 0, 2 ** 30))
+     binder_chains = prepare_binder_chains(design_settings, binder_initialization_key)
+     drawn = {'binder_length': sum(len(protein) for protein in binder_chains.values()), 'trajectory_seed': trajectory_seed, **sampled_loss_weights(design_settings.settings, trajectory_seed)}
+-    if design_settings.binder.scaffold:
++    _framework = sampled_framework(design_settings.settings, binder_initialization_key)
++    if _framework:
++        drawn['framework'] = _framework['name']
++    if design_settings.binder.scaffold or _framework:
+         drawn['conformation.binder_scaffold'] = ''.join(target_conformation_fingerprint(protein) for protein in binder_chains.values())
+     return (drawn, prepare_targets(design_settings, trajectory_seed))
+ 
+diff --git a/bindcraft/settings.py b/bindcraft/settings.py
+index 5d7458a..6083f57 100644
+--- a/bindcraft/settings.py
++++ b/bindcraft/settings.py
+@@ -168,6 +168,8 @@ def binder_scaffold_name(settings: dict) -> str:
+     return os.path.splitext(os.path.basename(str(settings.get('binder_scaffold') or '')))[0]
+ 
+ def scaffold_check_parameters(settings: dict) -> dict:
++    if settings.get('framework_pool'):
++        return {'scaffold': '__framework_pool__', 'scaffold_edits': ''}
+     return {'scaffold': settings['binder_scaffold'], 'scaffold_edits': settings.get('mutate_positions', '')}
+ 
+ def epitope_check_parameters(settings: dict) -> dict:
+@@ -436,7 +438,7 @@ def campaign_over_presets(request: dict, presets: Path=CAMPAIGN_PRESETS) -> dict
+     return settings
+ 
+ def known_campaign_settings() -> frozenset[str]:
+-    return frozenset({'core', 'modality', 'paratope_conformations', 'target'} |set(design_property_names()) | CAMPAIGN_SETTING_NAMES | set(DEFAULT_SETTINGS) | set(FINAL_CONFIDENCE_FILTERS) | set(LOSS_PARAMETERS) | set(DOMAIN_PARAMETERS) | {f'weights_{name}' for name in REGISTERED_LOSSES} | {f'{stage}_steps' for stage in DESIGN_STAGE_NAMES if stage != 'final'} | {f'{filter}_{stage}' for filter in ('min_plddt', 'min_iptm', 'max_detarget_iptm') for stage in DESIGN_STAGE_NAMES} | {f'min_{terminus}_terminus_away_cosine_final' for terminus in ('n', 'c')})
++    return frozenset({'core', 'modality', 'paratope_conformations', 'target', 'framework_pool'} |set(design_property_names()) | CAMPAIGN_SETTING_NAMES | set(DEFAULT_SETTINGS) | set(FINAL_CONFIDENCE_FILTERS) | set(LOSS_PARAMETERS) | set(DOMAIN_PARAMETERS) | {f'weights_{name}' for name in REGISTERED_LOSSES} | {f'{stage}_steps' for stage in DESIGN_STAGE_NAMES if stage != 'final'} | {f'{filter}_{stage}' for filter in ('min_plddt', 'min_iptm', 'max_detarget_iptm') for stage in DESIGN_STAGE_NAMES} | {f'min_{terminus}_terminus_away_cosine_final' for terminus in ('n', 'c')})
+ 
+ def metric_parameter_names(metric_function) -> frozenset[str]:
+     return frozenset(inspect.signature(metric_function).parameters) - {'protein_states', 'predictions', 'confidence_floor'}

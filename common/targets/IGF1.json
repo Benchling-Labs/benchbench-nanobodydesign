@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "IGF1",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "GPETLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA"
+    }
+  },
+  "sequence": "GPETLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA",
+  "length_aa": 70,
+  "sequence_sha256": "932a9a2ed2adb912817402aa49cb2d1d59ddc4a9fa579f7e0b9ddd2ac3f08099",
+  "antigen": {
+    "uniprot": "P05019",
+    "reference_accession": "P05019-1",
+    "afdb_model": "P05019",
+    "source_range": "49-118",
+    "author_numbering": "P05019-1 numbering",
+    "species": "Human",
+    "expression_host": "E. coli",
+    "tag": "None (untagged; E. coli, possible residual initiator Met)",
+    "protein_construction": "A DNA sequence encoding the human IGF1 (P05019-1) (Gly49-Ala118) was expressed.",
+    "molecule_mass": "The recombinant human IGF1 consists of 71 amino acids and has a calculated molecular mass of 7.8 KDa."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/IGF1.cif",
+    "afdb_entry": "AF-P05019-F1",
+    "afdb_version": 6,
+    "crop_sha256": "19d70c155c5443aa7ccd9b40d503122d59360a7d9d71fc900c5815d448aef5c4",
+    "mean_plddt": 68.69,
+    "fraction_plddt_below70": 0.4857,
+    "afdb_residue_span": "49-118",
+    "residues_modelled": 70,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop; low model confidence (mean pLDDT 68.69)"
+  },
+  "msa": "msas/IGF1.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10598-HNAE",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-igf-1-10598-hnae"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "IFNA2",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "CDLPQTHSLGSRRTLMLLAQMRRISLFSCLKDRHDFGFPQEEFGNQFQKAETIPVLHEMIQQIFNLFSTKDSSAAWDETLLDKFYTELYQQLNDLEACVIQGVGVTETPLMKEDSILAVRKYFQRITLYLKEKKYSPCAWEVVRAEIMRSFSLSTNLQESLRSKE"
+    }
+  },
+  "sequence": "CDLPQTHSLGSRRTLMLLAQMRRISLFSCLKDRHDFGFPQEEFGNQFQKAETIPVLHEMIQQIFNLFSTKDSSAAWDETLLDKFYTELYQQLNDLEACVIQGVGVTETPLMKEDSILAVRKYFQRITLYLKEKKYSPCAWEVVRAEIMRSFSLSTNLQESLRSKE",
+  "length_aa": 165,
+  "sequence_sha256": "8e9c61f6dfe47fb0cffdced3ff8bd6dac7c3e1d20babc8743566154969d7e7ed",
+  "antigen": {
+    "uniprot": "P01563",
+    "reference_accession": "P01563-1",
+    "afdb_model": "P01563",
+    "source_range": "24-188",
+    "author_numbering": "P01563-1 numbering",
+    "species": "Human",
+    "expression_host": "Yeast",
+    "tag": "None (untagged; signal peptide 1-23 cleaved)",
+    "protein_construction": "A DNA sequence encoding the human IFNA2 (P01563-1) (Cys24-Glu188) was expressed.",
+    "molecule_mass": "The recombinant human IFNA2 consists 165 amino acids and predicts a molecular mass of 19.3 kDa."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/IFNA2.cif",
+    "afdb_entry": "AF-P01563-F1",
+    "afdb_version": 6,
+    "crop_sha256": "32b7101f9ec505607dd3a63c3bd696bca54b84994d894a05b388533f0817203d",
+    "mean_plddt": 87.22,
+    "fraction_plddt_below70": 0.1576,
+    "afdb_residue_span": "24-188",
+    "residues_modelled": 165,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/IFNA2.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "13833-HNAY",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-ifn-alpha-2-ifna2-13833-hnay"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

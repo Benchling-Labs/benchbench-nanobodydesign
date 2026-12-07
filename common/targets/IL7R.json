@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "IL7R",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "ESGYAQNGDLEDAELDDYSFSCYSQLEVNGSQHSLTCAFEDPDVNITNLEFEICGALVEVKCLNFRKLQEIYFIETKKFLLIGKSNICVKVGEKSLTCKKIDLTTIVKPEAPFDLSVVYREGANDFVVTFNTSHLQKKYVKVLMHDVAYRQEKDENKWTHVNLSSTKLTLLQRKLQPAAMYEIKVRSIPDHYFKGFWSEWSPSYYFRTPEINNSSGEMD"
+    }
+  },
+  "sequence": "ESGYAQNGDLEDAELDDYSFSCYSQLEVNGSQHSLTCAFEDPDVNITNLEFEICGALVEVKCLNFRKLQEIYFIETKKFLLIGKSNICVKVGEKSLTCKKIDLTTIVKPEAPFDLSVVYREGANDFVVTFNTSHLQKKYVKVLMHDVAYRQEKDENKWTHVNLSSTKLTLLQRKLQPAAMYEIKVRSIPDHYFKGFWSEWSPSYYFRTPEINNSSGEMD",
+  "length_aa": 219,
+  "sequence_sha256": "ecdc20f8346168dbf6fd9c54ee032b1b9f1dc64a43d027bb0e06f66017de371c",
+  "antigen": {
+    "uniprot": "P16871",
+    "reference_accession": "P16871",
+    "afdb_model": "P16871",
+    "source_range": "21-239",
+    "author_numbering": "P16871 (UniProt canonical) numbering",
+    "species": "Human",
+    "expression_host": "E. coli",
+    "tag": "None / tag-free (antigen range 21-239; one N-terminal Gly, residue Gly20, retained in the expressed protein per ESI-TOF mass and EXCLUDED from the antigen crop)",
+    "protein_construction": "Recombinant human IL7RA (IL-7 receptor subunit alpha / CD127; gene IL7R; UniProt P16871) fragment, amino acids 21-239 (Glu21-Asp239), tag-free (Abcam ab287915). ESI-TOF predicted mass 25316.67 Da corresponds to Gly20-Asp239 (220 aa): the expressed protein retains one N-terminal Gly (residue 20) outside the nominal antigen range; the antigen crop is 21-239. The expression host is not stated on the product page; E. coli is inferred from the unglycosylated ESI-TOF mass.",
+    "molecule_mass": "Predicted MW 25316.67 Da (+/-10 Da), observed 25322.15 Da by ESI-TOF (Abcam). Antigen fragment 21-239 is 219 aa (25259.6 Da); the 57.05 Da difference = one retained N-terminal Gly20. Non-glycosylated; validated by SDS-PAGE, mass spec, HPLC; biologically active: No."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/IL7R.cif",
+    "afdb_entry": "AF-P16871-F1",
+    "afdb_version": 6,
+    "crop_sha256": "1f4c6cf5d917803046ce4ffc8e2ff10404c26df1b195fb9a9b0de09a042b1999",
+    "mean_plddt": 89.86,
+    "fraction_plddt_below70": 0.1096,
+    "afdb_residue_span": "21-239",
+    "residues_modelled": 219,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/IL7R.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Abcam",
+    "catalog": "ab287915",
+    "url": "https://www.abcam.com/en-us/products/proteins-peptides/recombinant-human-il7ra-protein-ab287915"
+  },
+  "provenance": {
+    "source": "Abcam datasheet / product page",
+    "built_utc": "2026-11-12T19:54:43Z"
+  }
+}

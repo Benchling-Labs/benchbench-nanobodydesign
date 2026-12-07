@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "CSF2",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "APARSPSPSTQPWEHVNAIQEARRLLNLSRDTAAEMNETVEVISEMFDLQEPTCLQTRLELYKQGLRGSLTKLKGPLTMMASHYKQHCPPTPETSCATQIITFESFKENLKDFLLVIPFDCWEPVQE"
+    }
+  },
+  "sequence": "APARSPSPSTQPWEHVNAIQEARRLLNLSRDTAAEMNETVEVISEMFDLQEPTCLQTRLELYKQGLRGSLTKLKGPLTMMASHYKQHCPPTPETSCATQIITFESFKENLKDFLLVIPFDCWEPVQE",
+  "length_aa": 127,
+  "sequence_sha256": "a5364991ce026b7d35a27c0638012bbc648cbd54f9043e4736e790889c1b217f",
+  "antigen": {
+    "uniprot": "P04141",
+    "reference_accession": "NP_000749.2",
+    "afdb_model": "P04141",
+    "source_range": "18-144",
+    "author_numbering": "NP_000749.2 numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "None (untagged; signal peptide Met1-Cys17 cleaved)",
+    "protein_construction": "A DNA sequence encoding human GMCSF (NP_000749.2) (Met1-Glu144) was expressed.",
+    "molecule_mass": "The recombinant human GMCSF consists of 127 amino acids and predicts a molecular mass of 14.5 kDa. As a result of glycosylation, it migrates as an approximately 19-29 kDa band in SDS-PAGE under reducing conditions. The molecular weight of this protein is around 19.7 kDa verified by SEC-MALS (Routinely tested)."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/CSF2.cif",
+    "afdb_entry": "AF-P04141-F1",
+    "afdb_version": 6,
+    "crop_sha256": "1af3aaf6e8c3ee6449190b3184487c41528b4b79f07004460483f9367a84c9d5",
+    "mean_plddt": 92.16,
+    "fraction_plddt_below70": 0.1102,
+    "afdb_residue_span": "18-144",
+    "residues_modelled": 127,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/CSF2.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10015-HNAH",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-gm-csf-csf2-10015-hnah"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

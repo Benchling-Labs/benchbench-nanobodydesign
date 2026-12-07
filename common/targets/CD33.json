@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "CD33",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "DPNFWLQVQESVTVQEGLCVLVPCTFFHPIPYYDKNSPVHGYWFREGAIISGDSPVATNKLDQEVQEETQGRFRLLGDPSRNNCSLSIVDARRRDNGSYFFRMERGSTKYSYKSPQLSVHVTDLTHRPKILIPGTLEPGHSKNLTCSVSWACEQGTPPIFSWLSAAPTSLGPRTTHSSVLIITPRPQDHGTNLTCQVKFAGAGVTTERTIQLNVTYVPQNPTTGIFPGDGSGKQETRAGVVH"
+    }
+  },
+  "sequence": "DPNFWLQVQESVTVQEGLCVLVPCTFFHPIPYYDKNSPVHGYWFREGAIISGDSPVATNKLDQEVQEETQGRFRLLGDPSRNNCSLSIVDARRRDNGSYFFRMERGSTKYSYKSPQLSVHVTDLTHRPKILIPGTLEPGHSKNLTCSVSWACEQGTPPIFSWLSAAPTSLGPRTTHSSVLIITPRPQDHGTNLTCQVKFAGAGVTTERTIQLNVTYVPQNPTTGIFPGDGSGKQETRAGVVH",
+  "length_aa": 242,
+  "sequence_sha256": "a02ac80d9743a68215e9380df69ec486d44935e50b712163340ebc7728c601a2",
+  "antigen": {
+    "uniprot": "P20138",
+    "reference_accession": "AAH28152.1",
+    "afdb_model": "P20138",
+    "source_range": "18-259",
+    "author_numbering": "AAH28152.1 numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "C-terminal DDDDK (5 aa, enterokinase)",
+    "protein_construction": "A DNA sequence encoding the human CD33 (AAH28152.1) (Met1-His259) was expressed with five amino acids (DDDDK) at the C-terminus.",
+    "molecule_mass": "The recombinant human CD33 consists of 248 amino acids and predicts a molecular mass of 27.4 kDa."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/CD33.cif",
+    "afdb_entry": "AF-P20138-F1",
+    "afdb_version": 6,
+    "crop_sha256": "abcbaf2ef7a529d661fa238082073eb71ace17a27339865e078ccdab4dc0ed03",
+    "mean_plddt": 89.59,
+    "fraction_plddt_below70": 0.1033,
+    "afdb_residue_span": "18-259",
+    "residues_modelled": 242,
+    "sequence_identity_to_crop": 0.9959,
+    "coverage_of_crop": 1.0,
+    "notes": "1 residue mismatch(es) vs antigen crop (clone polymorphism / isoform / disordered-region misalignment)"
+  },
+  "msa": "msas/CD33.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "12238-HCCH",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-cd33-siglec-3-12238-hcch"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

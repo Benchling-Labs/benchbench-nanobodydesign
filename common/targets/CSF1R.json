@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "CSF1R",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "IPVIEPSVPELVVKPGATVTLRCVGNGSVEWDGPPSPHWTLYSDGSSSILSTNNATFQNTGTYRCTEPGDPLGGSAAIHLYVKDPARPWNVLAQEVVVFEDQDALLPCLLTDPVLEAGVSLVRVRGRPLMRHTNYSFSPWHGFTIHRAKFIQSQDYQCSALMGGRKVMSISIRLKVQKVIPGPPALTLVPAELVRIRGEAAQIVCSASSVDVNFDVFLQHNNTKLAIPQQSDFHNNRYQKVLTLNLDQVDFQHAGNYSCVASNVQGKHSTSMFFRVVESAYLNLSSEQNLIQEVTVGEGLNLKVMVEAYPGLQGFNWTYLGPFSDHQPEPKLANATTKDTYRHTFTLSLPRLKPSEAGRYSFLARNPGGWRALTFELTLRYPPEVSVIWTFINGSGTLLCAASGYPQPNVTWLQCSGHTDRCDEAQVLQVWDDPYPEVLSQEPFHKVTVQSLLTVETLEHNQTYECRAHNSVGSGSWAFIPISAGAHTHPPDE"
+    }
+  },
+  "sequence": "IPVIEPSVPELVVKPGATVTLRCVGNGSVEWDGPPSPHWTLYSDGSSSILSTNNATFQNTGTYRCTEPGDPLGGSAAIHLYVKDPARPWNVLAQEVVVFEDQDALLPCLLTDPVLEAGVSLVRVRGRPLMRHTNYSFSPWHGFTIHRAKFIQSQDYQCSALMGGRKVMSISIRLKVQKVIPGPPALTLVPAELVRIRGEAAQIVCSASSVDVNFDVFLQHNNTKLAIPQQSDFHNNRYQKVLTLNLDQVDFQHAGNYSCVASNVQGKHSTSMFFRVVESAYLNLSSEQNLIQEVTVGEGLNLKVMVEAYPGLQGFNWTYLGPFSDHQPEPKLANATTKDTYRHTFTLSLPRLKPSEAGRYSFLARNPGGWRALTFELTLRYPPEVSVIWTFINGSGTLLCAASGYPQPNVTWLQCSGHTDRCDEAQVLQVWDDPYPEVLSQEPFHKVTVQSLLTVETLEHNQTYECRAHNSVGSGSWAFIPISAGAHTHPPDE",
+  "length_aa": 493,
+  "sequence_sha256": "86b6c92f66b1103afcd075e2603f5e8b6f8d5509bb58d2e99500e9bb0d6dc7e5",
+  "antigen": {
+    "uniprot": "P07333",
+    "reference_accession": "NP_005202.2",
+    "afdb_model": "P07333",
+    "source_range": "20-512",
+    "author_numbering": "NP_005202.2 numbering",
+    "species": "Human",
+    "expression_host": "HEK293 Cells",
+    "tag": "None (untagged ECD fragment; signal peptide Met1-Gly19 cleaved)",
+    "protein_construction": "A DNA sequence encoding the human CSF1R (NP_005202.2) (Met1-Glu512) was expressed.",
+    "molecule_mass": "The recombinant human CSF1R consists of 493 amino acids and predicts a molecular mass of 54.5 kDa."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/CSF1R.cif",
+    "afdb_entry": "AF-P07333-F1",
+    "afdb_version": 6,
+    "crop_sha256": "9d898632cfed905c2645526f5c1bbe560833c80cbd65a92343447ec90079652b",
+    "mean_plddt": 89.09,
+    "fraction_plddt_below70": 0.071,
+    "afdb_residue_span": "20-512",
+    "residues_modelled": 493,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/CSF1R.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10161-HNAH",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-mcsf-r-csf1r-10161-hnah"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

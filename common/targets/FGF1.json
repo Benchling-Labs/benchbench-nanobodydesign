@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "target_id": "FGF1",
+  "binder_type": "VHH",
+  "binder_chain": "B",
+  "target_chains": {
+    "A": {
+      "type": "protein",
+      "sequence": "FNLPPGNYKKPKLLYCSNGGHFLRILPDGTVDGTRDRSDQHIQLQLSAESVGEVYIKSTETGQYLAMDTDGLLYGSQTPNEECLFLERLEENHYNTYISKKHAEKNWFVGLKKNGSCKRGPRTHYGQKAILFLPLPVSSD"
+    }
+  },
+  "sequence": "FNLPPGNYKKPKLLYCSNGGHFLRILPDGTVDGTRDRSDQHIQLQLSAESVGEVYIKSTETGQYLAMDTDGLLYGSQTPNEECLFLERLEENHYNTYISKKHAEKNWFVGLKKNGSCKRGPRTHYGQKAILFLPLPVSSD",
+  "length_aa": 140,
+  "sequence_sha256": "a87c86bdb5e7954e0b26163caa90ece8efb6c5397aed778347a7bcfcd3e513e7",
+  "antigen": {
+    "uniprot": "P05230",
+    "reference_accession": "AAA79245.1",
+    "afdb_model": "P05230",
+    "source_range": "16-155",
+    "author_numbering": "AAA79245.1 numbering",
+    "species": "Human",
+    "expression_host": "E. coli",
+    "tag": "N-terminal initiator Met (expression artifact)",
+    "protein_construction": "A DNA sequence encoding the mature form of human FGF acidic (AAA79245.1) (Phe 16-Asp 155) was expressed, with an additional Met at the N-terminus.",
+    "molecule_mass": "The recombinant human FGF acidic consists of 141 amino acids and has a calculated molecular mass of 16 kDa as estimated by SDS-PAGE under reducing conditions."
+  },
+  "structure": {
+    "format": "mmCIF",
+    "local_path": "structures/FGF1.cif",
+    "afdb_entry": "AF-P05230-F1",
+    "afdb_version": 6,
+    "crop_sha256": "2379901099b5b5b9600ba77cdddfc4b9644883134efb9fcdb63f4d9548e0d76c",
+    "mean_plddt": 94.92,
+    "fraction_plddt_below70": 0.0286,
+    "afdb_residue_span": "16-155",
+    "residues_modelled": 140,
+    "sequence_identity_to_crop": 1.0,
+    "coverage_of_crop": 1.0,
+    "notes": "exact match to antigen crop"
+  },
+  "msa": "msas/FGF1.a3m",
+  "epitope": null,
+  "reagent": {
+    "vendor": "Sino Biological",
+    "catalog": "10013-HNAE",
+    "url": "https://www.sinobiological.com/recombinant-proteins/human-afgf-fgf1-10013-hnae"
+  },
+  "provenance": {
+    "source": "Sino Biological datasheet",
+    "built_utc": "2026-11-10T23:36:07Z"
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Lunsekimig3",
+    "length": 127,
+    "mean_plddt": 89.97,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Isecarosmab",
+    "length": 124,
+    "mean_plddt": 93.99,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Gocatamig2",
+    "length": 117,
+    "mean_plddt": 94.9,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Gontivimab",
+    "length": 126,
+    "mean_plddt": 90.94,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Vobarilizumab",
+    "length": 121,
+    "mean_plddt": 90.99,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Brivekimig1",
+    "length": 124,
+    "mean_plddt": 88.68,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Erfonrilimab-VHH2",
+    "length": 128,
+    "mean_plddt": 89.65,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Podentamig1-VHH2",
+    "length": 115,
+    "mean_plddt": 94.18,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Sonelokimab1",
+    "length": 123,
+    "mean_plddt": 88.81,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Podentamig1",
+    "length": 119,
+    "mean_plddt": 91.52,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Lunsekimig2",
+    "length": 117,
+    "mean_plddt": 93.77,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Lofacimig-VHH2",
+    "length": 125,
+    "mean_plddt": 86.14,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Erfonrilimab",
+    "length": 128,
+    "mean_plddt": 88.9,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Lofacimig",
+    "length": 130,
+    "mean_plddt": 87.87,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  },
+  {
+    "name": "Caplacizumab",
+    "length": 128,
+    "mean_plddt": 93.32,
+    "seq_ok": true,
+    "numbering_ok": true,
+    "entity_poly_seq_ok": true
+  }
+]
