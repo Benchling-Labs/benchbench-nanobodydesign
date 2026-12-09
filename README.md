@@ -1,12 +1,12 @@
 <div align="center">
 
 # BenchBench-VHH
-[![Dataset on HF](https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-sm-dark.svg)](https://huggingface.co/datasets/bjing-div/benchbench-vhh/tree/main)
+[![Dataset on HF](https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-sm-dark.svg)](https://huggingface.co/datasets/benchling/benchbench-nanobodydesign)
 
 BenchBench-VHH evaluates seven nanobody design methods for their performance on 20
 human protein targets. Every method designs against the same target records, draws from the same pool
 of 15 VHH frameworks, is given no epitope, and gets the same GPU budget per target. Each method then
-picks its own panel of 24 designs per target with its own scores. This repository contains pool generation and selection code. For full details and results, see our preprint [🔗 LINK COMING SOON]. All sequences and sensorgrams can be downloaded from [HuggingFace](https://huggingface.co/datasets/bjing-div/benchbench-vhh/tree/main) and explored on the [interactive viewer](https://benchbench-website-git-social-all-leaderboards-benchling-web.vercel.app/benchbench/nanobody-design).
+picks its own panel of 24 designs per target with its own scores. This repository contains pool generation and selection code. For full details and results, see our preprint [🔗 LINK COMING SOON]. All sequences and sensorgrams can be downloaded from [HuggingFace](https://huggingface.co/datasets/benchling/benchbench-nanobodydesign) and explored on the [interactive viewer](https://benchbench-website-git-social-all-leaderboards-benchling-web.vercel.app/benchbench/nanobody-design).
 
 </div>
 
@@ -31,7 +31,7 @@ cd <method directory>
 | ESMFold2 | `esmfold2/` | [evolutionaryscale/esm](https://github.com/evolutionaryscale/esm) v3.4.1.post1 |
 | Germinal | `germinal/` | [SantiagoMille/germinal](https://github.com/SantiagoMille/germinal) at `1e1c1a5` |
 | mBER | `mber/` | [manifoldbio/mber-open](https://github.com/manifoldbio/mber-open) at `5cc8e05` |
-| Promera 2 | `promera2/` | [DivergenceLabs/promera2](https://github.com/DivergenceLabs/promera2) |
+| Promera 2 | `promera2/` | [DivergenceLabs/promera2](https://github.com/DivergenceLabs/promera2) | (coming soon)
 | RFD4-Proteina | `rfd4/` | [RosettaCommons/RFD4-Proteina](https://github.com/RosettaCommons/RFD4-Proteina) v0.0.3, `openfold3` 0.5.0 |
 
 ## Run
