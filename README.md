@@ -6,7 +6,7 @@
 BenchBench-VHH evaluates seven nanobody design methods for their performance on 20
 human protein targets. Every method designs against the same target records, draws from the same pool
 of 15 VHH frameworks, is given no epitope, and gets the same GPU budget per target. Each method then
-picks its own panel of 24 designs per target with its own scores. This repository contains pool generation and selection code. For full details and results, see our [🔗 preprint](http://divergencelabs.com/publications/vhh-benchmark.pdf). All sequences and sensorgrams can be downloaded from [HuggingFace](https://huggingface.co/datasets/benchling/benchbench-nanobodydesign) and explored on the [interactive viewer](https://benchbench-website-git-social-all-leaderboards-benchling-web.vercel.app/benchbench/nanobody-design).
+picks its own panel of 24 designs per target with its own scores. This repository contains pool generation and selection code. For full details and results, see our [🔗 preprint](http://divergencelabs.com/publications/vhh-benchmark.pdf). All sequences and sensorgrams can be downloaded from [HuggingFace](https://huggingface.co/datasets/benchling/benchbench-nanobodydesign) and explored on the [BenchBench leaderboard](https://www.benchling.com/benchbench/nanobodydesign) or the [sensorgram viewer on HuggingFace](https://huggingface.co/spaces/benchling/benchbench-nanobodydesign-viewer).
 
 </div>
 
